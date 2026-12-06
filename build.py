@@ -122,6 +122,8 @@ for _a in act_data.ACTS:
     _idx.append(dict(u=_a['id']+'.html',k='a',t=_a['t'],r={'en':'Merzouga' if _a['dest']=='m' else 'Agafay'},i='images/'+_a['id']+'.webp',w='activity desert',f=0))
 for _a in blog_data.ARTICLES:
     _idx.append(dict(u=_a['id']+'.html',k='g',t=_a['t'],r=_a['x'],i='images/'+_a['img']+'.webp',w=_a['tag'],f=0))
+for _x in _idx:
+    if not _x['i'].startswith('/'): _x['i']='/'+_x['i']   # absolute: also used by the /es/ /fr/ /it/ /zh/ pages
 open('search-index.js','w').write('window.SRCH_IDX='+_js.dumps(_idx,ensure_ascii=False,separators=(',',':'))+';')
 print('search index',len(_idx),os.path.getsize('search-index.js')//1024,'KB')
 
@@ -129,3 +131,7 @@ print('search index',len(_idx),os.path.getsize('search-index.js')//1024,'KB')
 print('cms zh strings:',CMS.zh_memory(TR,BL,blog_data))
 _files=[f for f in _g.glob('*.html') if not f.startswith('backup') and f not in('src.html','logo.html','404.html')]
 print(_sp.run(['node','zh_inject.js']+_files,capture_output=True,text=True).stdout.strip())
+
+# ---- language versions: /es/ /fr/ /it/ /zh/, hreflang, sitemap with every language ----
+import lang_parts as LP; importlib.reload(LP)
+LP.run(_files,TR.TOURS,act_data.ACTS,blog_data.ARTICLES)

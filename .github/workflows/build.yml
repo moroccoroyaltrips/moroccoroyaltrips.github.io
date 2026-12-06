@@ -33,6 +33,7 @@ jobs:
           cp *.html search-index.js sitemap.xml robots.txt favicon.ico CNAME _site/
           rm -f _site/src.html _site/logo.html
           cp -r images _site/images
+          cp -r es fr it zh _site/
           rm -rf _site/images/uploads
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

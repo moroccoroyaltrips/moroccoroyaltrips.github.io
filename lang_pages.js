@@ -19,7 +19,7 @@ for(const f of files){
   const sl=/function setLang\(l\)\{\s*if\(l===LANG\) return;/;
   if(!sl.test(s)){console.error('no setLang in',f);process.exit(1)}
   s=s.replace(sl,'function setLang(l){\n  if(l===LANG) return;\n  if(LURL[l]){try{localStorage.setItem(\'mrt-lang\',l)}catch(e){}location.href=LURL[l]+location.hash;return}');
-  if(lang==='en'){if(f==='index.html'&&!/<html /.test(s.slice(0,600)))s='<html lang="en"><meta charset="utf-8">'+s;fs.writeFileSync(f,s);n++;continue}
+  if(lang==='en'){if(f==='index.html'&&!/<html /.test(s.slice(0,600)))s='<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'+s;fs.writeFileSync(f,s);n++;continue}
   // 2. put the text of this language in the HTML (it replaces the English text written by prefill.js)
   const L=T[lang],en=T.en;const a=s.lastIndexOf('<script',s.indexOf('const T={'));
   let head=s.slice(0,a);const tail=s.slice(a);
@@ -33,7 +33,7 @@ for(const f of files){
   s=s.replace('<html lang="en">','<html lang="'+lang+'">');
   s=s.replace('id="langFlag" viewBox="0 0 40 40"><use href="#f-en"/>','id="langFlag" viewBox="0 0 40 40"><use href="#f-'+lang+'"/>').replace('id="langCode">EN<','id="langCode">'+lang.toUpperCase()+'<');
   s=s.replace('data-l="en" aria-checked="true"','data-l="en" aria-checked="false"').replace('data-l="'+lang+'" aria-checked="false"','data-l="'+lang+'" aria-checked="true"');
-  if(f==='index.html'&&!/<html /.test(s.slice(0,600)))s='<html lang="'+lang+'"><meta charset="utf-8">'+s;
+  if(f==='index.html'&&!/<html /.test(s.slice(0,600)))s='<html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'+s;
   fs.mkdirSync(lang,{recursive:true});fs.writeFileSync(path.join(lang,f),s);n++;
 }
 console.log('lang',lang,':',n,'pages',lang==='en'?'patched':'written, '+swapped+' texts');
